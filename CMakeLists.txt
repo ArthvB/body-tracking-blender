@@ -12,6 +12,9 @@ set(CMAKE_BUILD_TYPE Debug)
 # # Import project's settings
 include(cmake/Settings.cmake)
 
+# Find the OpenCV core module used by the executable.
+find_package(OpenCV REQUIRED COMPONENTS core)
+
 # # Set compilation options
 add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -Werror -g -O0 -I../include -I../src)# -I../tests)
 
@@ -21,7 +24,8 @@ include(cmake/IncludeFiles.cmake)
 
 # # Create the executable and link the library
 add_executable(${PROJECT_NAME} ${EXE_SOURCES})
-target_link_libraries(${PROJECT_NAME} PRIVATE LIB_INCLUDE)
+target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(${PROJECT_NAME} PRIVATE LIB_INCLUDE ${OpenCV_LIBS})
 
 # # Create the unit tests
 if(ENABLE_UNIT_TESTING)
