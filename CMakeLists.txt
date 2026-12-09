@@ -1,6 +1,6 @@
 # # Project settings
 cmake_minimum_required(VERSION 3.20)
-project(PLAYGROUND_APP VERSION 0.1.0 LANGUAGES CXX)
+project(BODY_POSE_BLENDER VERSION 0.1.0 LANGUAGES CXX)
 
 # # Set cxx version
 set(CMAKE_CXX_STANDARD 17)
@@ -12,8 +12,8 @@ set(CMAKE_BUILD_TYPE Debug)
 # # Import project's settings
 include(cmake/Settings.cmake)
 
-# Find the OpenCV core module used by the executable.
-find_package(OpenCV REQUIRED COMPONENTS core)
+# Find the OpenCV modules used by the executable.
+find_package(OpenCV REQUIRED COMPONENTS core dnn imgproc highgui videoio)
 
 # # Set compilation options
 add_compile_options(-g -O0 -Wall -Wextra -Wshadow -Wconversion -Werror -g -O0 -I../include -I../src)# -I../tests)

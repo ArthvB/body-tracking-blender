@@ -2,6 +2,7 @@
 *.d
 *.vscode
 build
+models
 
 # Compiled Object files
 *.slo
